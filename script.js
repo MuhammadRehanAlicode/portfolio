@@ -8,33 +8,94 @@
    "not added yet" message instead of going somewhere broken.
    --------------------------------------------------------- */
 const CONFIG = {
-  email: "",     // e.g. "you@example.com"
-  linkedin: "",  // e.g. "https://www.linkedin.com/in/your-handle"
-  github: "",    // e.g. "https://github.com/your-username"
+  email: "rehan908575re@gmail.com",
+  linkedin: "https://www.linkedin.com/in/rehanalirehan",
+  github: "https://github.com/MuhammadRehanAlicode",
 
   projects: {
-    // stack: PLACEHOLDER guesses. Correct them, then set stackConfirmed: true.
-    // image: optional screenshot, e.g. "assets/images/paytogether.webp"
     paytogether: {
-      github: "",
+      github: "https://github.com/MuhammadRehanAlicode/PayTogether",
       demo: "",
-      image: "",
-      stack: ["Python", "Django", "Django REST Framework"],
-      stackConfirmed: false
+      stack: ["Python", "Django", "Django REST Framework", "SQL"],
+      stackConfirmed: true
     },
     smartmart: {
-      github: "",
-      demo: "",
-      image: "",
-      stack: ["JavaScript", "Python", "Django"],
-      stackConfirmed: false
+      github: "https://github.com/MuhammadRehanAlicode/smartmart-",
+      demo: "https://smartstoreapp-production-4faf92f2.up.railway.app/",
+      stack: ["Python", "Django", "JavaScript", "REST API", "SQL"],
+      stackConfirmed: true
     },
     dkamovers: {
-      github: "",
+      github: "https://github.com/MuhammadRehanAlicode/DKAMovers",
       demo: "https://muhammadrehanalicode.github.io/DKAMovers/",
-      image: "",
+      stack: ["HTML", "CSS", "JavaScript", "Tailwind CSS"],
+      stackConfirmed: true
+    },
+    ukrealestate: {
+      github: "https://github.com/MuhammadRehanAlicode/uk-real-estate",
+      demo: "https://muhammadrehanalicode.github.io/uk-real-estate/",
       stack: ["HTML", "CSS", "JavaScript"],
-      stackConfirmed: false
+      stackConfirmed: true
+    },
+    meezanrealestate: {
+      github: "https://github.com/MuhammadRehanAlicode/meezan-real-estate",
+      demo: "https://muhammadrehanalicode.github.io/meezan-real-estate/",
+      stack: ["HTML", "CSS", "JavaScript"],
+      stackConfirmed: true
+    },
+    poultryos: {
+      github: "https://github.com/MuhammadRehanAlicode/Poultry-operating-system",
+      demo: "https://muhammadrehanalicode.github.io/Poultry-operating-system/",
+      stack: ["React", "JavaScript", "Tailwind CSS", "Vite", "Zod"],
+      stackConfirmed: true
+    },
+    medicore: {
+      github: "https://github.com/MuhammadRehanAlicode/MediCore",
+      demo: "https://muhammadrehanalicode.github.io/MediCore/",
+      stack: ["HTML5", "CSS3", "JavaScript", "LocalStorage"],
+      stackConfirmed: true
+    },
+    eduvault: {
+      github: "https://github.com/MuhammadRehanAlicode/pdfreader1",
+      demo: "https://muhammadrehanalicode.github.io/pdfreader1/",
+      stack: ["HTML5", "CSS3", "JavaScript", "Tailwind CSS", "PDF.js", "IndexedDB"],
+      stackConfirmed: true
+    },
+    fuelstation: {
+      github: "https://github.com/MuhammadRehanAlicode/FuelStationSoftware",
+      demo: "",
+      stack: ["HTML", "JavaScript", "Tailwind CSS", "LocalStorage"],
+      stackConfirmed: true
+    },
+    travelmanagement: {
+      github: "https://github.com/MuhammadRehanAlicode/travel_management_system",
+      demo: "https://travelmanagementsystem-production-82adceaa.up.railway.app/",
+      stack: ["Python", "Django", "Django REST Framework", "SQL", "Tailwind CSS"],
+      stackConfirmed: true
+    },
+    avernergy: {
+      github: "https://github.com/MuhammadRehanAlicode/avernergy-solar",
+      demo: "https://muhammadrehanalicode.github.io/avernergy-solar/",
+      stack: ["HTML", "CSS", "JavaScript"],
+      stackConfirmed: true
+    },
+    doctorportfolio: {
+      github: "https://github.com/MuhammadRehanAlicode/Doctor-portfolio",
+      demo: "https://muhammadrehanalicode.github.io/Doctor-portfolio/",
+      stack: ["HTML", "CSS", "JavaScript"],
+      stackConfirmed: true
+    },
+    clothingbrand: {
+      github: "https://github.com/MuhammadRehanAlicode/cothing-modern-website",
+      demo: "https://muhammadrehanalicode.github.io/cothing-modern-website/",
+      stack: ["HTML", "CSS", "JavaScript"],
+      stackConfirmed: true
+    },
+    collegewebsite: {
+      github: "https://github.com/MuhammadRehanAlicode/College-website",
+      demo: "https://muhammadrehanalicode.github.io/College-website/",
+      stack: ["HTML", "CSS", "JavaScript"],
+      stackConfirmed: true
     }
   }
 };
@@ -59,26 +120,31 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 3500);
 }
 
-/* Gives an <a> a real destination, or a friendly message if none is set */
+/* Set verified destinations; keep contact placeholders informative. */
 function setLink(anchor, url, missingMessage) {
-  if (url) {
-    anchor.href = url;
-    if (!url.startsWith("mailto:")) {
-      anchor.target = "_blank";
-      anchor.rel = "noopener noreferrer";
+  if (!anchor) return;
+  if (!url) {
+    if (!missingMessage) {
+      anchor.remove();
+      return;
     }
+    anchor.setAttribute("role", "button");
+    anchor.setAttribute("tabindex", "0");
+    anchor.classList.add("is-empty");
+    anchor.addEventListener("click", () => showToast(missingMessage));
+    anchor.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        showToast(missingMessage);
+      }
+    });
     return;
   }
-  anchor.setAttribute("role", "button");
-  anchor.setAttribute("tabindex", "0");
-  anchor.classList.add("is-empty");
-  anchor.addEventListener("click", () => showToast(missingMessage));
-  anchor.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      showToast(missingMessage);
-    }
-  });
+  anchor.href = url;
+  if (!url.startsWith("mailto:")) {
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+  }
 }
 
 /* ---------------------------------------------------------
@@ -88,8 +154,6 @@ function initProjects() {
   $$("[data-project]").forEach((card) => {
     const data = CONFIG.projects[card.dataset.project];
     if (!data) return;
-    const name = $("h3", card).textContent;
-
     const tags = $(".tags", card);
     data.stack.forEach((tech) => {
       const item = document.createElement("li");
@@ -103,20 +167,70 @@ function initProjects() {
       tags.append(note);
     }
 
-    setLink($('[data-link="github"]', card), data.github, `The GitHub link for ${name} hasn't been added yet.`);
-    setLink($('[data-link="demo"]', card), data.demo, `The live demo for ${name} hasn't been added yet.`);
-
-    if (data.image) {
-      const image = new Image();
-      image.alt = `Screenshot of ${name}`;
-      image.onload = () => {
-        const view = $(".browser__view", card);
-        view.replaceChildren(image);
-        $(".browser", card).removeAttribute("aria-hidden");
-      };
-      image.src = data.image; // if it fails to load, the CSS preview stays
-    }
+    setLink($('[data-link="github"]', card), data.github);
+    setLink($('[data-link="demo"]', card), data.demo);
   });
+}
+
+function initProjectFilters() {
+  const filters = $$("[data-project-filter]");
+  const cards = $$(".project[data-categories]");
+  const status = $("#projectsStatus");
+  const empty = $("#projectsEmpty");
+  const timers = new WeakMap();
+  const labels = {
+    "full-stack": "Full Stack Development",
+    backend: "Backend Development",
+    frontend: "Frontend Development",
+    management: "Management Systems",
+    ai: "AI Applications"
+  };
+
+  if (!filters.length || !cards.length) return;
+
+  function applyFilter(value) {
+    let visible = 0;
+    cards.forEach((card) => {
+      clearTimeout(timers.get(card));
+      const matches = value === "all" || card.dataset.categories.split(/\s+/).includes(value);
+      card.classList.remove("is-leaving", "is-entering");
+
+      if (matches) {
+        if (card.hidden) {
+          card.hidden = false;
+          card.classList.add("is-entering");
+          requestAnimationFrame(() => card.classList.remove("is-entering"));
+        }
+        visible += 1;
+      } else if (!card.hidden) {
+        card.classList.add("is-leaving");
+        timers.set(card, setTimeout(() => {
+          card.hidden = true;
+          card.classList.remove("is-leaving");
+        }, 180));
+      }
+    });
+
+    const label = labels[value];
+    status.textContent = value === "all"
+      ? `Showing all ${visible} projects.`
+      : `Showing ${visible} ${label} project${visible === 1 ? "" : "s"}.`;
+    empty.hidden = visible > 0;
+  }
+
+  filters.forEach((button) => {
+    button.addEventListener("click", () => {
+      const value = button.dataset.projectFilter;
+      filters.forEach((filter) => {
+        const active = filter === button;
+        filter.classList.toggle("is-active", active);
+        filter.setAttribute("aria-pressed", String(active));
+      });
+      applyFilter(value);
+    });
+  });
+
+  applyFilter("all");
 }
 
 function initContactLinks() {
@@ -134,11 +248,12 @@ function initContactLinks() {
 }
 
 /* ---------------------------------------------------------
-   4. Contact form: validate, then open a mailto: draft
+   4. Contact form: validate and email the portfolio owner
    --------------------------------------------------------- */
 function initForm() {
   const form = $("#contactForm");
   const status = $("#formStatus");
+  const submitButton = form.querySelector('[type="submit"]');
   const rules = {
     name: (v) => (v.length >= 2 ? "" : "Enter your name (at least 2 characters)."),
     email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Enter an email address like name@example.com."),
@@ -169,30 +284,51 @@ function initForm() {
       return null;
     }
     const [name, email, message] = fields.map((field) => field.value.trim());
-    return {
-      subject: `Portfolio enquiry from ${name}`,
-      body: `${message}\n\nFrom: ${name}\nReply to: ${email}`
-    };
+    return { name, email, message };
   }
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const draft = readMessage();
-    if (!draft) return;
+    const submission = readMessage();
+    if (!submission) return;
     if (!CONFIG.email) {
       status.textContent = "No receiving email address has been set up yet. Use Copy message to keep your text.";
       return;
     }
-    window.location.href =
-      `mailto:${CONFIG.email}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`;
-    status.textContent = "Your email app should now open with a draft. If it doesn't, use Copy message.";
+
+    submitButton.disabled = true;
+    status.textContent = "Sending your message…";
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CONFIG.email)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...submission,
+          _replyto: submission.email,
+          _subject: `Portfolio enquiry from ${submission.name}`,
+          _honey: ""
+        })
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== "true" && result.success !== true) {
+        throw new Error(result.message || "The email service could not accept the message.");
+      }
+      form.reset();
+      fields.forEach((field) => field.setAttribute("aria-invalid", "false"));
+      status.textContent = "Message sent. Thanks for reaching out!";
+    } catch (error) {
+      status.textContent = "Message could not be sent. Please email " + CONFIG.email + " directly and try again later.";
+      console.error("Contact form submission failed:", error);
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 
   $("#copyMessage").addEventListener("click", async () => {
-    const draft = readMessage();
-    if (!draft) return;
+    const submission = readMessage();
+    if (!submission) return;
     try {
-      await navigator.clipboard.writeText(`${draft.subject}\n\n${draft.body}`);
+      await navigator.clipboard.writeText(`Portfolio enquiry from ${submission.name}\n\n${submission.message}\n\nFrom: ${submission.name}\nReply to: ${submission.email}`);
       status.textContent = "Message copied.";
     } catch (error) {
       status.textContent = "Copying is blocked in this browser. Select your message and copy it manually.";
@@ -855,6 +991,7 @@ async function initHero3D() {
   initStack();
   const playIntro = initMotion();
   initParallaxCards();
+  initProjectFilters();
 
   const hero = initHero3D().catch((error) => {
     // The CSS laptop stays on screen if WebGL or the CDN is unavailable

@@ -208,108 +208,273 @@
     <!-- ===================== PROJECTS ===================== -->
     <section class="section projects" id="projects" aria-labelledby="projectsTitle">
       <div class="wrap">
-        <h2 class="title" id="projectsTitle">Featured projects</h2>
-        <p class="subtitle">The previews are illustrations of each product, drawn with sample data.</p>
+        <h2 class="title" id="projectsTitle">Selected projects</h2>
+        <p class="subtitle">Real screenshots from the live demos. Projects without an accessible screenshot are clearly marked.</p>
 
-        <!-- PayTogether -->
-        <article class="project project--pay" data-project="paytogether">
-          <div class="project__card">
-            <div class="project__preview">
-              <div class="browser" aria-hidden="true">
-                <div class="browser__bar"><i></i><i></i><i></i><span>PayTogether</span></div>
-                <div class="browser__view">
-                  <div class="mock mock-pay">
-                    <div class="mock-pay__head">
-                      <strong>Weekend trip</strong>
-                      <span class="avatars"><b>A</b><b>S</b><b>M</b><b>R</b></span>
-                    </div>
-                    <div class="mock-pay__total"><small>Group spending</small><strong>240.00</strong></div>
-                    <ul>
-                      <li><i class="fa-solid fa-utensils"></i><span>Dinner</span><b>96.00</b></li>
-                      <li><i class="fa-solid fa-car"></i><span>Fuel</span><b>64.00</b></li>
-                      <li><i class="fa-solid fa-ticket"></i><span>Tickets</span><b>80.00</b></li>
-                    </ul>
-                    <div class="mock-pay__btn">Settle up</div>
-                  </div>
+        <div class="project-filters" role="group" aria-label="Filter projects by category">
+          <button class="project-filter is-active" type="button" data-project-filter="all" aria-pressed="true">All Projects</button>
+          <button class="project-filter" type="button" data-project-filter="full-stack" aria-pressed="false">Full Stack Development</button>
+          <button class="project-filter" type="button" data-project-filter="backend" aria-pressed="false">Backend Development</button>
+          <button class="project-filter" type="button" data-project-filter="frontend" aria-pressed="false">Frontend Development</button>
+          <button class="project-filter" type="button" data-project-filter="management" aria-pressed="false">Management Systems</button>
+          <button class="project-filter" type="button" data-project-filter="ai" aria-pressed="false">AI Applications</button>
+        </div>
+        <p class="projects__status" id="projectsStatus" role="status" aria-live="polite">Showing all projects.</p>
+
+        <div class="projects__grid" id="projectsGrid">
+          <article class="project" data-project="paytogether" data-categories="full-stack backend management">
+            <div class="project__card">
+              <div class="project__preview">
+                <img src="assets/projects/paytogether-dashboard.webp" alt="PayTogether dashboard showing group expense totals, balances, recent activity, and shared groups." width="1440" height="810" loading="lazy" decoding="async">
+              </div>
+              <div class="project__info">
+                <span class="project__category">Group Expense Management</span>
+                <h3>PayTogether</h3>
+                <p>A Django group expense and tour management application for shared costs, group members, payments, and settlement workflows.</p>
+                <ul class="tags" aria-label="Technology stack"></ul>
+                <div class="project__links">
+                  <a class="btn btn--dark" data-link="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                  <a class="btn btn--ghost" data-link="demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
                 </div>
               </div>
             </div>
-            <div class="project__info">
-              <h3>PayTogether</h3>
-              <p>A group expense management application that helps people manage shared expenses and payments.</p>
-              <ul class="tags" aria-label="Technology stack"></ul>
-              <div class="project__links">
-                <a class="btn btn--dark" data-link="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
-                <a class="btn btn--ghost" data-link="demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
-              </div>
-            </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- SmartMart -->
-        <article class="project project--mart" data-project="smartmart">
-          <div class="project__card">
-            <div class="project__preview">
-              <div class="browser" aria-hidden="true">
-                <div class="browser__bar"><i></i><i></i><i></i><span>SmartMart</span></div>
-                <div class="browser__view">
-                  <div class="mock mock-mart">
-                    <aside><b></b><span class="on">Products</span><span>Stock</span><span>Purchases</span><span>Sales</span></aside>
-                    <div class="mock-mart__main">
-                      <div class="mock-mart__head"><strong>Inventory</strong><em><i class="fa-solid fa-cloud-arrow-down"></i> Works offline</em></div>
-                      <div class="row row--head"><span>Product</span><span>Stock</span><span></span></div>
-                      <div class="row"><span>Basmati rice 5kg</span><span>42</span><span class="bar"><u style="width:84%"></u></span></div>
-                      <div class="row"><span>Cooking oil 1L</span><span>18</span><span class="bar"><u style="width:46%"></u></span></div>
-                      <div class="row"><span>Black tea 450g</span><span>6</span><span class="bar low"><u style="width:16%"></u></span></div>
-                      <div class="row"><span>Sugar 1kg</span><span>31</span><span class="bar"><u style="width:66%"></u></span></div>
-                    </div>
-                  </div>
+          <article class="project project--mart" data-project="smartmart" data-categories="full-stack backend management">
+            <div class="project__card">
+              <div class="project__preview">
+                <img src="assets/projects/smartmart-store.webp" alt="SmartMart promotional storefront banner with the W&amp;B General Store logo, product search, navigation, and special sale artwork." width="1440" height="810" loading="lazy" decoding="async">
+              </div>
+              <div class="project__info">
+                <span class="project__category">Retail &amp; Inventory Management</span>
+                <h3>SmartMart</h3>
+                <p>A Django retail system with a store back office and online storefront, sharing products and inventory across POS sales, purchases, returns, and reports.</p>
+                <ul class="tags" aria-label="Technology stack"></ul>
+                <div class="project__links">
+                  <a class="btn btn--dark" data-link="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                  <a class="btn btn--ghost" data-link="demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
                 </div>
               </div>
             </div>
-            <div class="project__info">
-              <h3>SmartMart</h3>
-              <p>An offline-first store and inventory management system with product management, stock tracking, purchasing and sales workflows.</p>
-              <ul class="tags" aria-label="Technology stack"></ul>
-              <div class="project__links">
-                <a class="btn btn--dark" data-link="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
-                <a class="btn btn--ghost" data-link="demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
-              </div>
-            </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- DKA Movers -->
-        <article class="project project--dka" data-project="dkamovers">
-          <div class="project__card">
-            <div class="project__preview">
-              <div class="browser" aria-hidden="true">
-                <div class="browser__bar"><i></i><i></i><i></i><span>DKA Movers</span></div>
-                <div class="browser__view">
-                  <div class="mock mock-dka">
-                    <div class="mock-dka__nav"><strong>DKA Movers</strong><span>Services</span><span>About</span><span>Contact</span></div>
-                    <div class="mock-dka__hero">
-                      <h4>Moving company<br>in Dubai</h4>
-                      <b>Get a quote</b>
-                    </div>
-                    <div class="skyline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                    <div class="truck"><div class="truck__box">DKA</div><div class="truck__cab"></div><u></u><u></u></div>
-                    <div class="road"></div>
-                  </div>
+          <article class="project project--dka" data-project="dkamovers" data-categories="frontend">
+            <div class="project__card">
+              <div class="project__preview">
+                <img src="assets/projects/dka-movers.webp" alt="Real screenshot of the DKA Movers homepage, showing its Dubai services navigation and moving-company hero." width="1280" height="853" loading="lazy" decoding="async">
+              </div>
+              <div class="project__info">
+                <span class="project__category">Business Website · Forked Repository</span>
+                <h3>DKA Movers</h3>
+                <p>A business website for a Dubai moving company, with service, fleet, package, review, and contact sections.</p>
+                <ul class="tags" aria-label="Technology stack"></ul>
+                <div class="project__links">
+                  <a class="btn btn--dark" data-link="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                  <a class="btn btn--ghost" data-link="demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
                 </div>
               </div>
             </div>
-            <div class="project__info">
-              <h3>DKA Movers</h3>
-              <p>A professional business website for a Dubai-based moving company.</p>
-              <ul class="tags" aria-label="Technology stack"></ul>
-              <div class="project__links">
-                <a class="btn btn--dark" data-link="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
-                <a class="btn btn--ghost" data-link="demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+          </article>
+
+          <article class="project project--estate" data-project="ukrealestate" data-categories="frontend">
+            <div class="project__card">
+              <div class="project__preview">
+                <img src="assets/projects/uk-real-estate.webp" alt="Real screenshot of the UK Real Estate homepage and its property search form." width="1280" height="853" loading="lazy" decoding="async">
+              </div>
+              <div class="project__info">
+                <span class="project__category">Real Estate Website</span>
+                <h3>UK Real Estate</h3>
+                <p>A static property website with listing pages, property search filters, and enquiry forms.</p>
+                <ul class="tags" aria-label="Technology stack"></ul>
+                <div class="project__links">
+                  <a class="btn btn--dark" data-link="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                  <a class="btn btn--ghost" data-link="demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+                </div>
               </div>
             </div>
-          </div>
-        </article>
+          </article>
+
+          <article class="project project--estate" data-project="meezanrealestate" data-categories="frontend">
+            <div class="project__card">
+              <div class="project__preview">
+                <img src="assets/projects/meezan-real-estate.webp" alt="Real screenshot of the Meezan Real Estate property search page in Faisalabad." width="1280" height="853" loading="lazy" decoding="async">
+              </div>
+              <div class="project__info">
+                <span class="project__category">Real Estate Website</span>
+                <h3>Meezan Real Estate</h3>
+                <p>A Faisalabad property website with listing filters and sample property records, clearly identified in the demo.</p>
+                <ul class="tags" aria-label="Technology stack"></ul>
+                <div class="project__links">
+                  <a class="btn btn--dark" data-link="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                  <a class="btn btn--ghost" data-link="demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project project--poultry" data-project="poultryos" data-categories="frontend management">
+            <div class="project__card">
+              <div class="project__preview">
+                <img src="assets/projects/poultry-management.webp" alt="Real screenshot of the PoultryOS dashboard with demo farm, shed, flock, and production data." width="1280" height="853" loading="lazy" decoding="async">
+              </div>
+              <div class="project__info">
+                <span class="project__category">Poultry Farm Management</span>
+                <h3>PoultryOS</h3>
+                <p>A browser-based operations prototype for farms, sheds, flocks, daily records, and reports. The live demo uses fictional data and has no backend.</p>
+                <ul class="tags" aria-label="Technology stack"></ul>
+                <div class="project__links">
+                  <a class="btn btn--dark" data-link="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                  <a class="btn btn--ghost" data-link="demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-project="medicore" data-categories="frontend management">
+            <div class="project__card">
+              <div class="project__preview">
+                <img src="assets/projects/medicore.webp" alt="Real screenshot of MediCore's doctors page with a search field and sample doctor cards." width="1280" height="853" loading="lazy" decoding="async">
+              </div>
+              <div class="project__info">
+                <span class="project__category">Healthcare Interface</span>
+                <h3>MediCore</h3>
+                <p>A front-end hospital and patient-portal demo. Role selection is simulated and sample records stay in browser storage; there is no backend.</p>
+                <ul class="tags" aria-label="Technology stack"></ul>
+                <div class="project__links">
+                  <a class="btn btn--dark" data-link="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                  <a class="btn btn--ghost" data-link="demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-project="eduvault" data-categories="frontend management">
+            <div class="project__card">
+              <div class="project__preview">
+                <img src="assets/projects/eduvault.webp" alt="Real screenshot of the EduVault learning materials and quiz homepage." width="1280" height="853" loading="lazy" decoding="async">
+              </div>
+              <div class="project__info">
+                <span class="project__category">Educational Resources</span>
+                <h3>EduVault</h3>
+                <p>A browser-based learning platform for browsing study PDFs, reading materials, reviewing questions, and taking multiple-choice quizzes.</p>
+                <ul class="tags" aria-label="Technology stack"></ul>
+                <div class="project__links">
+                  <a class="btn btn--dark" data-link="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                  <a class="btn btn--ghost" data-link="demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-project="fuelstation" data-categories="management">
+            <div class="project__card">
+              <div class="project__preview">
+                <img src="assets/projects/fuel-station-dashboard.webp" alt="Fuel station management dashboard showing fuel sales, stock levels, recent transactions, and quick actions." width="1440" height="810" loading="lazy" decoding="async">
+              </div>
+              <div class="project__info">
+                <span class="project__category">Management Interface ? Fork</span>
+                <h3>Fuel Station Software</h3>
+                <p>A browser-based fuel-station interface for fuel stock, purchases, daily sales, customer credit, expenses, and reports. It stores demo data locally; this repository is a fork with no backend or verified role-based access.</p>
+                <ul class="tags" aria-label="Technology stack"></ul>
+                <div class="project__links">
+                  <a class="btn btn--dark" data-link="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub Fork</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-project="travelmanagement" data-categories="full-stack backend management">
+            <div class="project__card">
+              <div class="project__preview">
+                <img src="assets/projects/travel-management-dashboard.webp" alt="Travel and logistics dashboard showing trips, fleet vehicles, drivers, payments, and customer balances." width="1440" height="736" loading="lazy" decoding="async">
+              </div>
+              <div class="project__info">
+                <span class="project__category">Travel &amp; Logistics Management</span>
+                <h3>Travel Management System</h3>
+                <p>A Django and Django REST Framework travel and logistics app with a Tailwind interface and a local demo-data setup.</p>
+                <ul class="tags" aria-label="Technology stack"></ul>
+                <div class="project__links">
+                  <a class="btn btn--dark" data-link="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                  <a class="btn btn--ghost" data-link="demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-project="avernergy" data-categories="frontend">
+            <div class="project__card">
+              <div class="project__preview">
+                <img src="assets/projects/avernergy-solar.webp" alt="Real screenshot of Avernergy Solar's homepage presenting solar services and its estimate calculator." width="1280" height="853" loading="lazy" decoding="async">
+              </div>
+              <div class="project__info">
+                <span class="project__category">Solar Energy Website</span>
+                <h3>Avernergy Solar</h3>
+                <p>A solar-energy business website presenting installation services, packages, project examples, and an estimate calculator.</p>
+                <ul class="tags" aria-label="Technology stack"></ul>
+                <div class="project__links">
+                  <a class="btn btn--dark" data-link="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                  <a class="btn btn--ghost" data-link="demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-project="doctorportfolio" data-categories="frontend">
+            <div class="project__card">
+              <div class="project__preview">
+                <img src="assets/projects/doctor-portfolio.webp" alt="Real screenshot of a doctor portfolio concept with profile, services, and appointment call to action." width="1280" height="853" loading="lazy" decoding="async">
+              </div>
+              <div class="project__info">
+                <span class="project__category">Healthcare Website Concept</span>
+                <h3>Doctor Portfolio</h3>
+                <p>A static healthcare website concept with a doctor profile, service highlights, and appointment links.</p>
+                <ul class="tags" aria-label="Technology stack"></ul>
+                <div class="project__links">
+                  <a class="btn btn--dark" data-link="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                  <a class="btn btn--ghost" data-link="demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-project="clothingbrand" data-categories="frontend">
+            <div class="project__card">
+              <div class="project__preview">
+                <img src="assets/projects/clothing-brand.webp" alt="Real screenshot of the StyleHub clothing storefront concept and its new-arrivals section." width="1280" height="853" loading="lazy" decoding="async">
+              </div>
+              <div class="project__info">
+                <span class="project__category">Clothing Storefront Concept</span>
+                <h3>Clothing Brand Website</h3>
+                <p>A static fashion storefront concept with collection navigation and a new-arrivals campaign.</p>
+                <ul class="tags" aria-label="Technology stack"></ul>
+                <div class="project__links">
+                  <a class="btn btn--dark" data-link="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                  <a class="btn btn--ghost" data-link="demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" data-project="collegewebsite" data-categories="frontend">
+            <div class="project__card">
+              <div class="project__preview">
+                <img src="assets/projects/college-website.webp" alt="Real screenshot of the Punjab College website concept with course, gallery, and events navigation." width="1280" height="853" loading="lazy" decoding="async">
+              </div>
+              <div class="project__info">
+                <span class="project__category">Education Website Concept</span>
+                <h3>College Website</h3>
+                <p>A static college website concept presenting courses, campus content, events, and an application call to action.</p>
+                <ul class="tags" aria-label="Technology stack"></ul>
+                <div class="project__links">
+                  <a class="btn btn--dark" data-link="github"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+                  <a class="btn btn--ghost" data-link="demo"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live Demo</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="projects__empty" id="projectsEmpty" hidden>No verified projects are currently listed in this category.</p>
       </div>
     </section>
 
@@ -321,7 +486,7 @@
             <h2 class="title" id="contactTitle">Have a project in mind?</h2>
             <p>Let's build something useful, beautiful, and scalable.</p>
             <ul class="contact__links">
-              <li><a data-contact="email"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span><b>Email</b><small></small></span></a></li>
+              <li><a data-contact="email" href="mailto:rehan908575re@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span><b>Email</b><small>rehan908575re@gmail.com</small></span></a></li>
               <li><a data-contact="linkedin"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span><b>LinkedIn</b><small></small></span></a></li>
               <li><a data-contact="github"><i class="fa-brands fa-github" aria-hidden="true"></i><span><b>GitHub</b><small></small></span></a></li>
             </ul>
@@ -344,10 +509,10 @@
               <p class="field__error" id="messageError"></p>
             </div>
             <div class="form__actions">
-              <button class="btn btn--primary" type="submit">Open email draft</button>
+              <button class="btn btn--primary" type="submit">Send message</button>
               <button class="btn btn--ghost" type="button" id="copyMessage">Copy message</button>
             </div>
-            <p class="form__note">This opens your own email app. Nothing is sent until you press send there.</p>
+            <p class="form__note">Your message will be emailed to Rehan. Your email address is used so Rehan can reply.</p>
             <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
         </div>

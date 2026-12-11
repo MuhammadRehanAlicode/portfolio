@@ -1,7 +1,7 @@
 # Rehan — Developer Portfolio
 
-A static portfolio with a 3D floating laptop, scroll animation and interactive
-project cards. Plain HTML, CSS and JavaScript: no build step and no server.
+A static portfolio with a 3D floating laptop, scroll animation and a filterable
+project showcase. Plain HTML, CSS and JavaScript: no build step or backend.
 
 ## Files
 
@@ -9,25 +9,22 @@ project cards. Plain HTML, CSS and JavaScript: no build step and no server.
     style.css           styling and responsive rules
     script.js           your settings (top of file), interactions, 3D scene
     assets/icons/       favicon
-    assets/images/      your screenshots
+    assets/projects/    verified screenshots from live project demos
     assets/models/      unused (the 3D objects are made in code)
     .nojekyll           tells GitHub Pages to serve files as they are
 
 ## Before you publish
 
-1. **Add your details** in `CONFIG` at the top of `script.js`: email, LinkedIn,
-   GitHub, and each project's `github` and `demo` links.
-2. **Correct each project's `stack`.** The values there are placeholder guesses.
-   Set `stackConfirmed: true` to remove the "Stack to be confirmed" label.
-3. **Check the text** in `index.html`, especially the three highlight
-   descriptions in the About section and the project descriptions.
-4. **Optional:** add screenshots to `assets/images/` and set each `image` value.
-   Until then the CSS previews are shown. They use made-up sample data, and the
-   page says they are illustrations. Once all three have screenshots, remove
-   that sentence (class `subtitle`) from `index.html`.
+1. **Add your contact details** in `CONFIG` at the top of `script.js`.
+2. **Review project links and stacks** in the same `CONFIG` object when a
+   repository or technology changes.
+3. **Review project descriptions** in `index.html`; screenshot-pending covers
+   are labelled and should only be replaced with authentic application captures.
+4. Live demo screenshots are stored in `assets/projects/` as optimized WebP
+   images and use relative paths for GitHub Pages.
 
-If an email address or link is left empty, clicking it shows a
-"hasn't been added yet" message.
+Empty contact details display as "Not added yet". Project buttons are only
+shown when a verified repository or live demo link is configured.
 
 Anything in `script.js` is public once published, including your email address.
 
@@ -124,6 +121,9 @@ cannot change your site. Technology logos belong to their respective owners.
 
 ## Behaviour to know about
 
+- The contact form sends submissions to the configured email using FormSubmit.
+  On the first submission, FormSubmit sends a confirmation email to the portfolio
+  owner; confirm it before expecting future messages in the inbox.
 - If WebGL or Three.js is unavailable, a CSS laptop is shown instead.
 - If GSAP does not load, the page shows without entrance and scroll animation.
 - With "reduce motion" turned on in the operating system, animation is switched
